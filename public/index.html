@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Library administration dashboard for books, borrowers, and lending activity.">
+  <title>LibraryDesk — Library Management</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" data-nav="dashboard" aria-label="LibraryDesk home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="M7 6.5c0-1.1.9-2 2-2h6v22H9c-1.1 0-2-.9-2-2v-18Zm18 0c0-1.1-.9-2-2-2h-6v22h6c1.1 0 2-.9 2-2v-18ZM10 9h2m5 0h5M10 13h2m5 0h5"/></svg>
+        </span>
+        <span>Library<span class="brand-light">Desk</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="navigation" aria-label="Main navigation">
+        <button class="nav-link active" data-nav="dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+        <button class="nav-link" data-nav="books"><span class="nav-icon">▤</span><span>Books</span><span class="nav-count" id="book-nav-count">—</span></button>
+        <button class="nav-link" data-nav="borrow"><span class="nav-icon">⇥</span><span>Borrow a book</span></button>
+        <button class="nav-link" data-nav="returns"><span class="nav-icon">↩</span><span>Returns</span></button>
+        <button class="nav-link" data-nav="history"><span class="nav-icon">◷</span><span>Borrowing history</span></button>
+        <button class="nav-link" data-nav="borrowers"><span class="nav-icon">♙</span><span>Borrowers</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card">
+          <div class="help-card-title"><span class="help-icon" aria-hidden="true">✦</span><strong>Library operations</strong></div>
+          <p>Keep your collection organized and your community reading.</p>
+        </div>
+        <div class="profile-row">
+          <div class="avatar">LB</div>
+          <div><strong>Library Admin</strong><small>Administrator</small></div>
+          <span class="profile-dots">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Toggle navigation">☰</button>
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-separator">/</span><strong id="page-crumb">Dashboard</strong></div>
+        <div class="topbar-right">
+          <div class="today-date" id="today-date"></div>
+          <span class="topbar-divider"></span>
+          <div class="topbar-user"><div class="avatar avatar-small">LB</div><span id="logged-in-user">Admin</span></div>
+          <button class="button secondary small logout-button" data-action="logout" aria-label="Log out">↪ <span class="logout-label">Log out</span></button>
+        </div>
+      </header>
+      <div class="content" id="app-content" aria-live="polite">
+        <div class="loading-state"><span class="spinner"></span> Loading your library...</div>
+      </div>
+      <footer class="footer">LibraryDesk <span>·</span> Library administration made simple</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-head">
+        <div><div class="eyebrow">LIBRARY MANAGEMENT</div><h2 id="modal-title">Add a book</h2></div>
+        <button class="icon-button" data-close-modal aria-label="Close dialog">×</button>
+      </div>
+      <div id="modal-content"></div>
+    </section>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="/js/app.js" defer></script>
+</body>
+</html>
