@@ -1,7 +1,7 @@
 const path = require('node:path');
 const { createApp } = require('./src/app');
 
-const port = Number(process.env.PORT) || 3000;
+const port = Number(process.env.PORT) || 3001;
 const databasePath = process.env.DB_PATH || path.join(__dirname, 'database', 'library.db');
 const app = createApp({ databasePath });
 
