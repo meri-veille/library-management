@@ -1,0 +1,33 @@
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: library-management
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: library-management
+  template:
+    metadata:
+      labels:
+        app: library-management
+    spec:
+      containers:
+        - name: library-app
+          image: library-management:1.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: PORT
+              value: "3000"
+            - name: DB_PATH
+              value: "/app/data/library.db"
+          volumeMounts:
+            - name: library-storage
+              mountPath: /app/data
+      volumes:
+        - name: library-storage
+          persistentVolumeClaim:
+            claimName: library-pvc

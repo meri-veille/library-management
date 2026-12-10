@@ -1,3 +1,6 @@
+const { register, monitoringMiddleware } = require('./src/monitoring');
+
+
 const express = require('express');
 const path = require('node:path');
 const { initializeDatabase } = require('./config/database');
@@ -12,6 +15,12 @@ function createApp(options = {}) {
   const app = express();
   const auth = authRouter(db, options);
   app.disable('x-powered-by');
+  app.use(monitoringMiddleware);
+
+app.get('/metrics', async (req, res) => {
+  res.set('Content-Type', register.contentType);
+  res.end(await register.metrics());
+}); 
   app.use(express.json({ limit: '100kb' }));
 
   app.use('/api/auth', auth.router);
