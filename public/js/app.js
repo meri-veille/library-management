@@ -46,7 +46,7 @@ function showAuth(setupRequired, expired = false) {
   closeModal();
   document.body.classList.add('auth-page');
   document.title = setupRequired ? 'Set up LibraryDesk' : 'Sign in — LibraryDesk';
-  const heading = setupRequired ? 'Create your administrator account' : 'Welcome back';
+  const heading = setupRequired ? 'Create your administrator account' : 'Welcome back to';
   const description = setupRequired
     ? 'Set up a secure account to manage your library. This account can be created only once.'
     : 'Sign in to continue to your library dashboard.';
