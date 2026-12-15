@@ -13,6 +13,7 @@
   --red: #d94d5c;
   --shadow: 0 10px 28px rgba(32, 49, 88, .055);
 }
+
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--canvas); color: var(--ink); font-family: "DM Sans", sans-serif; font-size: 14px; -webkit-font-smoothing: antialiased; }
 button, input, select { font: inherit; }
