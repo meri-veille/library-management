@@ -26,7 +26,7 @@ button { cursor: pointer; }
 .brand-mark svg { fill: none; height: 26px; stroke: #fff; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; width: 26px; }
 .side-label, .eyebrow { color: #a1aabc; font-size: 10px; font-weight: 700; letter-spacing: 1.2px; }
 .side-label { margin: 0 0 13px 10px; }
-.navigation { display: grid; gap: 5px; }
+.navigation { display: grid; gap: 6px; }
 .nav-link { align-items: center; background: transparent; border: 0; border-radius: 9px; color: #738098; display: flex; font-weight: 600; gap: 13px; min-height: 44px; padding: 0 11px; text-align: left; transition: background .18s ease, color .18s ease, transform .18s ease; width: 100%; }
 .nav-link:hover { background: #f5f7ff; color: var(--blue); transform: translateX(2px); }
 .nav-link.active { background: var(--blue-pale); color: var(--blue); }
